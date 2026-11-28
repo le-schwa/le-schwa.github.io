@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leander Schwarzmeier</title>
+  <meta name="description" content="Leander Schwarzmeier, PhD student at Helmholtz Munich and LMU Munich: spatial point processes, microbial networks and time series.">
+  <meta name="theme-color" content="#05366E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EEF1F4'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%23C2410C'%3ELS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== Hero: animated host–microbe point process ===================== -->
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a href="#top" class="logo" aria-label="Leander Schwarzmeier, back to top">LS</a>
+    <nav aria-label="Main" class="nav">
+      <a href="#about"><i>01</i>About</a>
+      <a href="#research"><i>02</i>Research</a>
+      <a href="#papers"><i>03</i>Papers</a>
+      <a href="#education"><i>04</i>Education</a>
+      <a href="#notes"><i>05</i>Notes</a>
+    </nav>
+  </header>
+
+  <div id="top" class="hero-text">
+    <p class="kicker">Statistics × Microbial Ecology</p>
+    <h1><span>Leander</span><span>Schwarzmeier</span></h1>
+    <p class="hero-sub"><span>PhD at Helmholtz Munich &amp; LMU.</span></p>
+  </div>
+
+  <div class="hero-legend">
+    <span class="chip">Microbe Intensity / Isoline Field — ○ host cells <span id="nh">64</span> · <span class="warm">●</span> microbes <span id="nm">0</span> · host–microbe attraction, θ = 1.4</span>
+    <button type="button" id="play" class="play" aria-label="Pause animation">❚❚ pause</button>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ===================== 01 About ===================== -->
+  <section id="about" class="section about">
+    <h2><i>01</i>About</h2>
+    <figure class="portrait">
+      <img src="assets/portrait.jpg" alt="Portrait of Leander Schwarzmeier" width="640" height="886">
+    </figure>
+    <div class="about-text">
+      <p>I'm a PhD student in the group of <a href="https://bio-datascience.github.io/">Christian L. Müller</a> at Helmholtz Munich and the LMU Department of Statistics, working at the intersection of computational statistics and microbial ecology. My research asks a simple question in many forms: are microbes where they are because of their environment, or because of each other? To answer it I build spatial point process models for host–microbe spatial transcriptomics, infer sparse association networks from marine time series, and use sparse VARX models to study how microbial communities change over time.</p>
+      <p>I studied mathematics at TUM (B.Sc. and M.Sc., with a focus on biomathematics), and I still enjoy the mathematics behind the models: delay differential equations, random dynamical systems, cellular automata and numerical methods. I'm especially drawn to carrying ideas from spatial statistics into unexpected places. I teach as a TA in <i>Analysis of High-Dimensional Biological Data.</i></p>
+      <p>Outside research I play guitar, both in a band and solo. I'm interested in art and culture, especially theatre, I love reading, and I go swimming whenever I can.</p>
+      <div class="links">
+        <a href="mailto:leander.schwarzmeier@helmholtz-munich.de">email</a>
+        <a href="https://github.com/le-schwa">github</a>
+        <a href="https://scholar.google.com/citations?user=RliiYwYAAAAJ&amp;hl=en">scholar</a>
+        <a href="https://www.linkedin.com/in/leander-schwarzmeier-039437348/">linkedin</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 Research ===================== -->
+  <section id="research" class="section">
+    <h2><i>02</i>Research</h2>
+
+    <!-- Research map: x = space ↔ time, y = methods & theory ↔ applications (hidden on phones) -->
+    <div class="rmap">
+      <div class="rmap-box">
+        <div class="ax ax-v" aria-hidden="true"></div>
+        <div class="ax ax-v-up" aria-hidden="true"></div>
+        <div class="ax ax-v-down" aria-hidden="true"></div>
+        <div class="ax ax-h" aria-hidden="true"></div>
+        <div class="ax ax-h-left" aria-hidden="true"></div>
+        <div class="ax ax-h-right" aria-hidden="true"></div>
+        <span class="ax-label ax-space">SPACE</span>
+        <span class="ax-label ax-time">TIME</span>
+        <span class="ax-label ax-top">METHODS &amp; THEORY</span>
+        <span class="ax-label ax-bottom">APPLICATIONS</span>
+
+        <a href="#plate-01" class="pt project" style="left: 3%; top: 8%"><span class="dot"></span><span class="num">01</span><span class="name">Host–microbe point processes</span></a>
+        <a href="#plate-02" class="pt project" style="left: 6%; top: 58%"><span class="dot"></span><span class="num">02</span><span class="name">What shapes bacterial maps in tissue?</span></a>
+        <a href="#plate-03" class="pt project" style="left: 3%; top: 78%"><span class="dot"></span><span class="num">03</span><span class="name">Biofilm architecture</span></a>
+        <a href="#plate-04" class="pt project" style="left: 68%; top: 60%"><span class="dot"></span><span class="num">04</span><span class="name">Microbial community dynamics</span></a>
+        <a href="#plate-05" class="pt project" style="left: 64%; top: 74%"><span class="dot"></span><span class="num">05</span><span class="name">Marine microbial networks</span></a>
+        <a href="#plate-06" class="pt project" style="left: 62%; top: 22%"><span class="dot"></span><span class="num">06</span><span class="name">Dynamics from snapshots</span></a>
+
+        <span class="pt side" style="left: 3%; top: 20%"><span class="ring"></span>Learning tissue geometry</span>
+        <span class="pt side" style="left: 3%; top: 30%"><span class="ring"></span>topological data analysis</span>
+        <span class="pt side" style="left: 26%; top: 28%"><span class="ring"></span>hyperbolic &amp; network geometry</span>
+        <span class="pt side" style="left: 6%; top: 38%"><span class="ring"></span>Interaction curves as functional data</span>
+        <span class="pt side" style="left: 34%; top: 18%"><span class="ring"></span>cellular automata</span>
+        <span class="pt side" style="left: 51%; top: 12%"><span class="ring"></span>Latent spaces</span>
+        <span class="pt side" style="left: 51%; top: 34%"><span class="ring"></span>DDEs as a pseudo-space</span>
+        <span class="pt side" style="left: 63%; top: 6%"><span class="ring"></span>numerical methods</span>
+        <span class="pt side" style="left: 78%; top: 8%"><span class="ring"></span>random dynamical systems</span>
+        <span class="pt side" style="left: 74%; top: 40%"><span class="ring"></span>temporal point processes</span>
+      </div>
+      <p class="mono small">● current projects — click to jump to the plate &nbsp; ○ side interests</p>
+    </div>
+
+    <div class="plates">
+      <figure id="plate-01" class="plate">
+        <img src="assets/plates/plate01.png" alt="Simulated host cells and clustered microbes in a tissue section" loading="lazy">
+        <figcaption><span>PLATE 01</span><span>gut section · Stereo-seq</span></figcaption>
+        <h3>Host–microbe point processes</h3>
+        <p>Latent neural Gibbs models for host–microbe spatial transcriptomics, packaged as <a href="https://github.com/le-schwa/smalti">smalti</a>.</p>
+      </figure>
+      <figure id="plate-02" class="plate">
+        <img src="assets/plates/plate02.png" alt="Simulated tissue section split into ten radial pieces" loading="lazy">
+        <figcaption><span>PLATE 02</span><span>spatialFDA · tissue pieces</span></figcaption>
+        <h3>What shapes bacterial maps in tissue?</h3>
+        <p>spatialFDA across tissue pieces: does tissue geometry alone explain where bacteria sit?</p>
+      </figure>
+      <figure id="plate-03" class="plate">
+        <img src="assets/plates/plate03.png" alt="Simulated ion image of one m/z peak" loading="lazy">
+        <figcaption><span>PLATE 03</span><span>B. subtilis biofilm · day 7</span></figcaption>
+        <h3>Biofilm architecture</h3>
+        <p>Spatial biopsy and MALDI imaging of <i>B. subtilis</i>: which molecules co-localise.</p>
+      </figure>
+      <figure id="plate-04" class="plate">
+        <img src="assets/plates/plate04.png" alt="Simulated sparse VAR(1) coefficient network" loading="lazy">
+        <figcaption><span>PLATE 04</span><span>Kiel Bight · time series</span></figcaption>
+        <h3>Microbial community dynamics</h3>
+        <p>Community dynamics in long-term ocean time series with sparse VAR/VARX models.</p>
+      </figure>
+      <figure id="plate-05" class="plate">
+        <img src="assets/plates/plate05.png" alt="Simulated joint 16S/18S association network" loading="lazy">
+        <figcaption><span>PLATE 05</span><span>54.33° N — 10.15° E · Kiel Bight</span></figcaption>
+        <h3>Marine microbial networks</h3>
+        <p>Joint 16S/18S association networks from the Kiel Bight, after removing the environmental signal with GAMs (NetGAM).</p>
+      </figure>
+      <figure id="plate-06" class="plate">
+        <img src="assets/plates/plate06.png" alt="Simulated population snapshots at three time points with the inferred flow field" loading="lazy">
+        <figcaption><span>PLATE 06</span><span>probability flow matching · biscot</span></figcaption>
+        <h3>Dynamics from snapshots</h3>
+        <p>Inferring how populations move between snapshot measurements: probability flow matching, with biscot's Gaussian-mixture couplings in place of exact optimal transport between cells.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 03 Papers ===================== -->
+  <section id="papers" class="section">
+    <h2><i>03</i>Papers</h2>
+    <div class="year-row">
+      <p class="year">2026</p>
+      <div class="year-items">
+        <div class="paper">
+          <p class="paper-title">A Generative Latent Neural Spatial Point Process Model for Host–Microbe Spatial Transcriptomics Data</p>
+          <p class="muted"><b>L. Schwarzmeier</b>, C. L. Müller — NeurIPS 2026 Workshop ml4spatialbio, Paris</p>
+          <p class="tags">
+            <!-- TODO: add the paper and poster links once they are public -->
+            <a href="#">#pdf</a>
+            <a href="https://github.com/le-schwa/smalti">#code</a>
+            <a href="#">#poster</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 Education ===================== -->
+  <section id="education" class="section">
+    <h2><i>04</i>Education</h2>
+    <div class="edu">
+      <div class="edu-row">
+        <span class="mono">2022-04 → 2024-09</span>
+        <span><b>M.Sc. Mathematics</b><br><span class="muted">Technical University of Munich</span></span>
+      </div>
+      <div class="edu-row">
+        <span class="mono">2018-10 → 2022-04</span>
+        <span><b>B.Sc. Mathematics</b><br><span class="muted">Technical University of Munich</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 Notes ===================== -->
+  <section id="notes" class="section">
+    <h2><i>05</i>Notes</h2>
+    <p class="muted">Coming soon.</p>
+  </section>
+
+  <footer class="footer mono small">
+    <span>© 2026 Leander Schwarzmeier</span>
+  </footer>
+</main>
+
+<script src="js/hero.js"></script>
+</body>
+</html>
